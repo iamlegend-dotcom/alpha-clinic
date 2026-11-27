@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Dashboard | Alpha Clinic</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- Dashboard styles -->
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa fa-heartbeat"></i>
+            <span>Alpha Clinic</span>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav">
+            <div class="sidebar-group">
+                <h6 class="sidebar-group__title">Main Menu</h6>
+                <a href="#" class="sidebar-link active" data-page="dashboard">
+                    <i class="fa fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            <div class="sidebar-group">
+                <h6 class="sidebar-group__title">Patient Care</h6>
+                <a href="#" class="sidebar-link" data-page="appointments">
+                    <i class="fa fa-calendar-check"></i>
+                    <span>My Appointments</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="records">
+                    <i class="fa fa-folder-open"></i>
+                    <span>Medical Records</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="lab-results">
+                    <i class="fa fa-flask"></i>
+                    <span>Lab Results</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="prescriptions">
+                    <i class="fa fa-prescription-bottle-alt"></i>
+                    <span>Prescriptions</span>
+                </a>
+            </div>
+            <div class="sidebar-group">
+                <h6 class="sidebar-group__title">Finance &amp; Communication</h6>
+                <a href="#" class="sidebar-link" data-page="billing">
+                    <i class="fa fa-credit-card"></i>
+                    <span>Billing &amp; Payments</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="messages">
+                    <i class="fa fa-comment-medical"></i>
+                    <span>Messages</span>
+                </a>
+            </div>
+            <div class="sidebar-group">
+                <h6 class="sidebar-group__title">System</h6>
+                <a href="#" class="sidebar-link" data-page="profile">
+                    <i class="fa fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="settings">
+                    <i class="fa fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="logout">
+                    <i class="fa fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                <i class="fa fa-bars"></i>
+            </button>
+            <div class="header-left">
+                <h1 class="welcome-msg">Welcome back, <strong></strong></h1>
+                <span class="current-date" id="currentDate"></span>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <i class="fa fa-search search-icon"></i>
+                    <input type="text" placeholder="Search..." class="search-input" />
+                </div>
+                <div class="notification-icon" aria-label="Notifications">
+                    <i class="fa fa-bell"></i>
+                    <span class="badge-pulse"></span>
+                </div>
+                <div class="user-dropdown">
+                    <img src="img/testimonial-1.jpg" alt="Patient Avatar" class="avatar" />
+                    <i class="fa fa-chevron-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="#"><i class="fa fa-user"></i> View Profile</a>
+                        <a href="#"><i class="fa fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fa fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content" id="pageContent">
+            <!-- ========== DASHBOARD PAGE ========== -->
+            <div class="page active" id="page-dashboard">
+                <div class="overview-cards animate__animated animate__fadeInUp">
+                    <div class="overview-card">
+                        <div class="overview-icon"><i class="fa fa-calendar-check"></i></div>
+                        <div class="overview-info">
+                            <h3>Upcoming Appointment</h3>
+                            <p class="value">June 24, 2026</p>
+                            <span class="meta">with Dr. Sarah Johnson</span>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon"><i class="fa fa-prescription-bottle-alt"></i></div>
+                        <div class="overview-info">
+                            <h3>Active Prescriptions</h3>
+                            <p class="value">2 Active</p>
+                            <span class="meta">Last updated: Today</span>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon"><i class="fa fa-flask"></i></div>
+                        <div class="overview-info">
+                            <h3>Pending Lab Results</h3>
+                            <p class="value">1 Pending</p>
+                            <span class="meta">Blood Work - Jun 18</span>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon"><i class="fa fa-folder-open"></i></div>
+                        <div class="overview-info">
+                            <h3>Medical Records</h3>
+                            <p class="value">5 Documents</p>
+                            <span class="meta">Last added: Jun 15</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-split">
+                    <div class="appointment-big-card animate__animated animate__fadeInUp">
+                        <h2>Next Appointment</h2>
+                        <div class="appointment-details">
+                            <div class="detail-item">
+                                <i class="fa fa-user-md"></i>
+                                <div><span>Doctor</span><strong>Dr. Sarah Johnson</strong></div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-hospital"></i>
+                                <div><span>Department</span><strong>Cardiology</strong></div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-calendar-alt"></i>
+                                <div><span>Date</span><strong>June 24, 2026</strong></div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-clock"></i>
+                                <div><span>Time</span><strong>10:30 AM</strong></div>
+                            </div>
+                        </div>
+                        <span class="status-badge confirmed">Confirmed</span>
+                        <button class="btn-primary"><i class="fa fa-plus-circle"></i> Book New Appointment</button>
+                    </div>
+                    <div class="quick-actions animate__animated animate__fadeInUp">
+                        <h2>Quick Actions</h2>
+                        <div class="actions-grid">
+                            <button class="action-card"><i class="fa fa-calendar-plus"></i><span>Book Appointment</span></button>
+                            <button class="action-card"><i class="fa fa-folder-open"></i><span>View Records</span></button>
+                            <button class="action-card"><i class="fa fa-download"></i><span>Download Lab Report</span></button>
+                            <button class="action-card"><i class="fa fa-comment-medical"></i><span>Contact Doctor</span></button>
+                            <button class="action-card"><i class="fa fa-credit-card"></i><span>Pay Bill</span></button>
+                            <button class="action-card"><i class="fa fa-file-medical-alt"></i><span>Request Refill</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-timeline animate__animated animate__fadeInUp">
+                    <h2>Recent Medical Activity</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa fa-calendar-check"></i></div>
+                            <div class="timeline-content">
+                                <h4>Appointment Confirmed</h4>
+                                <p>Cardiology follow-up on June 24, 2026</p>
+                                <span class="timestamp">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa fa-flask"></i></div>
+                            <div class="timeline-content">
+                                <h4>Lab Result Uploaded</h4>
+                                <p>Complete blood count (CBC) - Normal</p>
+                                <span class="timestamp">Yesterday, 4:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa fa-prescription-bottle-alt"></i></div>
+                            <div class="timeline-content">
+                                <h4>Prescription Updated</h4>
+                                <p>Atorvastatin 20mg added</p>
+                                <span class="timestamp">Jun 18, 2026</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa fa-credit-card"></i></div>
+                            <div class="timeline-content">
+                                <h4>Payment Successful</h4>
+                                <p>Invoice #INV-4829 - $350.00</p>
+                                <span class="timestamp">Jun 15, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== MY APPOINTMENTS PAGE ========== -->
+            <div class="page" id="page-appointments">
+                <div class="appointments-page animate__animated animate__fadeInUp">
+                    <div class="page-header-area">
+                        <h2 class="page-title"><i class="fa fa-calendar-check"></i> My Appointments</h2>
+                        <button class="btn-primary" onclick="window.location.href='appointment.html'">
+                            <i class="fa fa-plus-circle"></i> Book New Appointment
+                        </button>
+                    </div>
+                    <div class="appointments-tabs">
+                        <button class="apt-tab active" data-filter="all">All</button>
+                        <button class="apt-tab" data-filter="upcoming">Upcoming</button>
+                        <button class="apt-tab" data-filter="past">Past</button>
+                    </div>
+                    <div class="apt-table-wrapper">
+                        <table class="apt-table" id="appointmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Doctor</th>
+                                    <th>Department</th>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-status="upcoming">
+                                    <td>
+                                        <div class="doctor-info">
+                                            <img src="img/team-1.jpg" alt="Dr. Sarah Johnson" class="doctor-avatar-sm" />
+                                            <span>Dr. Sarah Johnson</span>
+                                        </div>
+                                    </td>
+                                    <td>Cardiology</td>
+                                    <td>Jun 24, 2026 – 10:30 AM</td>
+                                    <td><span class="apt-status status-confirmed">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-cancel">Cancel</button>
+                                        <button class="btn-sm btn-reschedule">Reschedule</button>
+                                    </td>
+                                </tr>
+                                <tr data-status="upcoming">
+                                    <td>
+                                        <div class="doctor-info">
+                                            <img src="img/team-2.jpg" alt="Dr. Michael Chen" class="doctor-avatar-sm" />
+                                            <span>Dr. Michael Chen</span>
+                                        </div>
+                                    </td>
+                                    <td>Neurology</td>
+                                    <td>Jul 02, 2026 – 02:00 PM</td>
+                                    <td><span class="apt-status status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-cancel">Cancel</button>
+                                        <button class="btn-sm btn-reschedule">Reschedule</button>
+                                    </td>
+                                </tr>
+                                <tr data-status="upcoming">
+                                    <td>
+                                        <div class="doctor-info">
+                                            <img src="img/team-4.jpg" alt="Dr. Robert Wilson" class="doctor-avatar-sm" />
+                                            <span>Dr. Robert Wilson</span>
+                                        </div>
+                                    </td>
+                                    <td>Orthopedics</td>
+                                    <td>Jul 10, 2026 – 11:00 AM</td>
+                                    <td><span class="apt-status status-sent">Sent to Doctor</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-cancel">Cancel</button>
+                                        <button class="btn-sm btn-reschedule">Reschedule</button>
+                                    </td>
+                                </tr>
+                                <tr data-status="past">
+                                    <td>
+                                        <div class="doctor-info">
+                                            <img src="img/team-3.jpg" alt="Dr. Emily Davis" class="doctor-avatar-sm" />
+                                            <span>Dr. Emily Davis</span>
+                                        </div>
+                                    </td>
+                                    <td>Pulmonary</td>
+                                    <td>Jun 18, 2026 – 09:15 AM</td>
+                                    <td><span class="apt-status status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-details">View Summary</button>
+                                    </td>
+                                </tr>
+                                <tr data-status="past">
+                                    <td>
+                                        <div class="doctor-info">
+                                            <img src="img/team-1.jpg" alt="Dr. Sarah Johnson" class="doctor-avatar-sm" />
+                                            <span>Dr. Sarah Johnson</span>
+                                        </div>
+                                    </td>
+                                    <td>Cardiology</td>
+                                    <td>Jun 10, 2026 – 03:00 PM</td>
+                                    <td><span class="apt-status status-cancelled">Cancelled</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-rebook">Rebook</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="apt-cards-mobile" id="appointmentsCards"></div>
+                </div>
+            </div>
+
+            <!-- ========== MEDICAL RECORDS PAGE ========== -->
+            <div class="page" id="page-records">
+                <div class="records-page animate__animated animate__fadeInUp">
+                    <div class="page-header-area">
+                        <h2 class="page-title"><i class="fa fa-folder-open"></i> Medical Records</h2>
+                        <button class="btn-primary" id="generateReportBtn">
+                            <i class="fa fa-file-download"></i> Generate Report
+                        </button>
+                    </div>
+                    <div class="records-filter-bar">
+                        <div class="filter-group">
+                            <label>From</label>
+                            <input type="date" id="recordStartDate" class="filter-date" />
+                        </div>
+                        <div class="filter-group">
+                            <label>To</label>
+                            <input type="date" id="recordEndDate" class="filter-date" />
+                        </div>
+                        <div class="filter-group">
+                            <label>Format</label>
+                            <select id="downloadFormat" class="filter-select">
+                                <option value="pdf">PDF</option>
+                                <option value="csv">CSV</option>
+                                <option value="txt">Text</option>
+                            </select>
+                        </div>
+                        <button class="btn-secondary" id="applyFilterBtn">
+                            <i class="fa fa-filter"></i> Apply Filter
+                        </button>
+                    </div>
+                    <div class="records-list" id="recordsList"></div>
+                </div>
+            </div>
+
+            <!-- ========== LAB RESULTS PAGE ========== -->
+            <div class="page" id="page-lab-results">
+                <div class="lab-results-page animate__animated animate__fadeInUp">
+                    <div class="page-header-area">
+                        <h2 class="page-title"><i class="fa fa-flask"></i> Laboratory Results</h2>
+                        <button class="btn-primary" id="generateLabReportBtn">
+                            <i class="fa fa-file-download"></i> Generate Consolidated Report
+                        </button>
+                    </div>
+                    <div class="lab-filter-bar">
+                        <div class="filter-group">
+                            <label>From</label>
+                            <input type="date" id="labStartDate" class="filter-date" />
+                        </div>
+                        <div class="filter-group">
+                            <label>To</label>
+                            <input type="date" id="labEndDate" class="filter-date" />
+                        </div>
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <select id="labCategory" class="filter-select">
+                                <option value="all">All Categories</option>
+                                <option value="Hematology">Hematology</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Microbiology">Microbiology</option>
+                                <option value="Immunology">Immunology</option>
+                                <option value="Endocrinology">Endocrinology</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select id="labStatus" class="filter-select">
+                                <option value="all">All Statuses</option>
+                                <option value="Normal">Normal</option>
+                                <option value="Abnormal">Abnormal</option>
+                                <option value="Critical">Critical</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Download Format</label>
+                            <select id="labDownloadFormat" class="filter-select">
+                                <option value="pdf">PDF</option>
+                                <option value="csv">CSV</option>
+                                <option value="txt">Text</option>
+                            </select>
+                        </div>
+                        <button class="btn-secondary" id="applyLabFilterBtn">
+                            <i class="fa fa-filter"></i> Apply Filters
+                        </button>
+                    </div>
+                    <div class="apt-table-wrapper" id="labTableWrapper">
+                        <table class="apt-table" id="labResultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Test Name</th>
+                                    <th>Date</th>
+                                    <th>Doctor</th>
+                                    <th>Result</th>
+                                    <th>Normal Range</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="apt-cards-mobile" id="labResultsCards"></div>
+                </div>
+            </div>
+
+            <!-- ========== PRESCRIPTIONS PAGE ========== -->
+            <div class="page" id="page-prescriptions">
+                <div class="prescriptions-page animate__animated animate__fadeInUp">
+                    <div class="page-header-area">
+                        <h2 class="page-title"><i class="fa fa-prescription-bottle-alt"></i> Prescriptions</h2>
+                        <button class="btn-primary" id="requestNewPrescriptionBtn">
+                            <i class="fa fa-plus-circle"></i> Request New Prescription
+                        </button>
+                    </div>
+                    <div class="presc-filter-bar">
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select id="prescStatus" class="filter-select">
+                                <option value="all">All Statuses</option>
+                                <option value="Active">Active</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Discontinued">Discontinued</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>From</label>
+                            <input type="date" id="prescStartDate" class="filter-date" />
+                        </div>
+                        <div class="filter-group">
+                            <label>To</label>
+                            <input type="date" id="prescEndDate" class="filter-date" />
+                        </div>
+                        <button class="btn-secondary" id="applyPrescFilterBtn">
+                            <i class="fa fa-filter"></i> Apply Filters
+                        </button>
+                    </div>
+                    <div class="apt-table-wrapper">
+                        <table class="apt-table" id="prescriptionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Medication</th>
+                                    <th>Dosage</th>
+                                    <th>Frequency</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Doctor</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="apt-cards-mobile" id="prescriptionsCards"></div>
+                </div>
+            </div>
+
+            <!-- ========== BILLING & PAYMENTS PAGE ========== -->
+            <div class="page" id="page-billing">
+                <div class="billing-page animate__animated animate__fadeInUp">
+                    <div class="page-header-area">
+                        <h2 class="page-title"><i class="fa fa-credit-card"></i> Billing &amp; Payments</h2>
+                        <button class="btn-primary" id="payNowBtn">
+                            <i class="fa fa-money-bill"></i> Pay Outstanding
+                        </button>
+                    </div>
+
+                    <!-- Financial summary cards -->
+                    <div class="billing-summary">
+                        <div class="billing-summary-card">
+                            <div class="summary-icon"><i class="fa fa-file-invoice"></i></div>
+                            <div class="summary-info">
+                                <span>Total Invoices</span>
+                                <strong>6</strong>
+                            </div>
+                        </div>
+                        <div class="billing-summary-card outstanding">
+                            <div class="summary-icon"><i class="fa fa-exclamation-circle"></i></div>
+                            <div class="summary-info">
+                                <span>Outstanding Balance</span>
+                                <strong>$750.00</strong>
+                            </div>
+                        </div>
+                        <div class="billing-summary-card">
+                            <div class="summary-icon"><i class="fa fa-check-circle"></i></div>
+                            <div class="summary-info">
+                                <span>Paid This Year</span>
+                                <strong>$1,250.00</strong>
+                            </div>
+                        </div>
+                        <div class="billing-summary-card">
+                            <div class="summary-icon"><i class="fa fa-shield-alt"></i></div>
+                            <div class="summary-info">
+                                <span>Insurance Claims</span>
+                                <strong>4 claims</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs for Invoices / Claims -->
+                    <div class="billing-tabs">
+                        <button class="bill-tab active" data-tab="invoices">Invoices</button>
+                        <button class="bill-tab" data-tab="claims">Insurance Claims</button>
+                    </div>
+
+                    <!-- Invoices Table / Cards -->
+                    <div class="billing-table-wrapper" id="invoicesSection">
+                        <div class="apt-table-wrapper">
+                            <table class="apt-table" id="invoicesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice #</th>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="apt-cards-mobile" id="invoicesCards"></div>
+                    </div>
+
+                    <!-- Insurance Claims Table / Cards (hidden by default) -->
+                    <div class="billing-table-wrapper" id="claimsSection" style="display: none;">
+                        <div class="apt-table-wrapper">
+                            <table class="apt-table" id="claimsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Claim ID</th>
+                                        <th>Service Date</th>
+                                        <th>Provider</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="apt-cards-mobile" id="claimsCards"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== MY PROFILE PAGE (REDESIGNED) ========== -->
+            <div class="page" id="page-profile">
+                <div class="profile-page animate__animated animate__fadeInUp">
+                    <!-- Cover Header -->
+                    <div class="profile-cover">
+                        <div class="profile-cover__overlay"></div>
+                        <div class="profile-cover__content">
+                            <div class="profile-avatar-section">
+                                <div class="profile-avatar-wrapper">
+                                    <img src="img/testimonial-1.jpg" alt="Patient Avatar" id="profileAvatar" />
+                                    <button class="avatar-edit-btn"><i class="fa fa-camera"></i></button>
+                                </div>
+                                <div class="profile-name-section">
+                                    <h2 id="profileNameDisplay">John Doe</h2>
+                                    <span><i class="fa fa-calendar-alt"></i> Patient since Jan 2024</span>
+                                </div>
+                            </div>
+                            <div class="profile-stats">
+                                <div class="profile-stat">
+                                    <i class="fa fa-calendar-check"></i>
+                                    <strong>4</strong>
+                                    <span>Appointments</span>
+                                </div>
+                                <div class="profile-stat">
+                                    <i class="fa fa-flask"></i>
+                                    <strong>11</strong>
+                                    <span>Lab Results</span>
+                                </div>
+                                <div class="profile-stat">
+                                    <i class="fa fa-prescription-bottle-alt"></i>
+                                    <strong>5</strong>
+                                    <span>Prescriptions</span>
+                                </div>
+                                <div class="profile-stat">
+                                    <i class="fa fa-folder-open"></i>
+                                    <strong>13</strong>
+                                    <span>Records</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Form Container -->
+                    <div class="profile-form-wrapper">
+                        <h3 class="form-section-title"><i class="fa fa-user-edit"></i> Edit Your Information</h3>
+                        <form class="profile-form" id="profileForm">
+                            <!-- Personal Info -->
+                            <fieldset class="form-fieldset">
+                                <legend class="form-legend">Personal Information</legend>
+                                <div class="form-row">
+                                    <div class="apt-input-group">
+                                        <label>Full Name</label>
+                                        <input type="text" id="profileFullName" class="apt-input" placeholder="John Doe" />
+                                    </div>
+                                    <div class="apt-input-group">
+                                        <label>Date of Birth</label>
+                                        <input type="date" id="profileDob" class="apt-input" value="1990-05-15" />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="apt-input-group">
+                                        <label>Gender</label>
+                                        <select id="profileGender" class="apt-input">
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="apt-input-group">
+                                        <label>Blood Group</label>
+                                        <select id="profileBloodGroup" class="apt-input">
+                                            <option value="A+">A+</option><option value="A-">A-</option>
+                                            <option value="B+">B+</option><option value="B-">B-</option>
+                                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                            <option value="O+">O+</option><option value="O-">O-</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Contact Details -->
+                            <fieldset class="form-fieldset">
+                                <legend class="form-legend">Contact Details</legend>
+                                <div class="apt-input-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="profileEmail" class="apt-input" placeholder="you@example.com" />
+                                </div>
+                                <div class="apt-input-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="profilePhone" class="apt-input" placeholder="+1 234 567 890" />
+                                </div>
+                                <div class="apt-input-group">
+                                    <label>Address</label>
+                                    <input type="text" id="profileAddress" class="apt-input" placeholder="Street, City, Country" />
+                                </div>
+                            </fieldset>
+
+                            <!-- Emergency Contact -->
+                            <fieldset class="form-fieldset">
+                                <legend class="form-legend">Emergency Contact</legend>
+                                <div class="form-row">
+                                    <div class="apt-input-group">
+                                        <label>Contact Name</label>
+                                        <input type="text" id="emergencyName" class="apt-input" placeholder="Relative's name" />
+                                    </div>
+                                    <div class="apt-input-group">
+                                        <label>Contact Phone</label>
+                                        <input type="tel" id="emergencyPhone" class="apt-input" placeholder="Phone number" />
+                                    </div>
+                                </div>
+                                <div class="apt-input-group">
+                                    <label>Relationship</label>
+                                    <input type="text" id="emergencyRelationship" class="apt-input" placeholder="e.g., Spouse, Parent" />
+                                </div>
+                            </fieldset>
+
+                            <button type="button" class="btn-primary profile-save-btn" id="saveProfileBtn">
+                                <i class="fa fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other placeholder pages (unchanged) -->
+            <div class="page" id="page-messages"><div class="placeholder-card"><i class="fa fa-comment-medical"></i><h2>Messages</h2><p>Communicate securely with your care team.</p></div></div>
+            <div class="page" id="page-settings"><div class="placeholder-card"><i class="fa fa-cog"></i><h2>Settings</h2><p>Notification preferences, password change, and account settings.</p></div></div>
+            <div class="page" id="page-logout"><div class="placeholder-card"><i class="fa fa-sign-out-alt"></i><h2>Logout</h2><p>You have been securely logged out.</p></div></div>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+    <!-- ========== INLINE SCRIPTS ========== -->
+    <script>
+        // ---------- APPOINTMENTS LOGIC ----------
+        (function() {
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('apt-tab')) {
+                    const filter = e.target.dataset.filter;
+                    document.querySelectorAll('.apt-tab').forEach(tab => tab.classList.remove('active'));
+                    e.target.classList.add('active');
+                    const rows = document.querySelectorAll('#appointmentsTable tbody tr');
+                    rows.forEach(row => {
+                        row.style.display = (filter === 'all' || row.dataset.status === filter) ? '' : 'none';
+                    });
+                    const cards = document.querySelectorAll('#appointmentsCards .apt-card');
+                    cards.forEach(card => {
+                        card.style.display = (filter === 'all' || card.dataset.status === filter) ? '' : 'none';
+                    });
+                }
+                if (e.target.classList.contains('btn-cancel')) {
+                    if (confirm('Are you sure you want to cancel this appointment?')) {
+                        alert('Appointment cancelled (demo).');
+                    }
+                }
+                if (e.target.classList.contains('btn-reschedule')) {
+                    alert('Redirecting to reschedule (demo).');
+                }
+                if (e.target.classList.contains('btn-details')) {
+                    alert('Opening appointment summary (demo).');
+                }
+                if (e.target.classList.contains('btn-rebook')) {
+                    alert('Redirecting to rebook (demo).');
+                }
+            });
+
+            function buildMobileCards() {
+                const container = document.getElementById('appointmentsCards');
+                if (!container) return;
+                const rows = document.querySelectorAll('#appointmentsTable tbody tr');
+                container.innerHTML = '';
+                rows.forEach(row => {
+                    const doctor = row.querySelector('.doctor-info span').textContent;
+                    const imgSrc = row.querySelector('.doctor-avatar-sm').src;
+                    const dept = row.cells[1].textContent;
+                    const dateTime = row.cells[2].textContent;
+                    const statusHtml = row.querySelector('.apt-status').outerHTML;
+                    const actionsHtml = row.querySelector('td:last-child').innerHTML;
+                    const status = row.dataset.status;
+                    const card = document.createElement('div');
+                    card.className = 'apt-card';
+                    card.dataset.status = status;
+                    card.innerHTML = `
+                        <div class="apt-card-top">
+                            <img src="${imgSrc}" alt="${doctor}" class="doctor-avatar-sm" />
+                            <div>
+                                <strong>${doctor}</strong>
+                                <span class="dept">${dept}</span>
+                            </div>
+                            <div class="apt-status-wrap">${statusHtml}</div>
+                        </div>
+                        <div class="apt-card-date">
+                            <i class="fa fa-calendar-alt"></i> ${dateTime}
+                        </div>
+                        <div class="apt-card-actions">
+                            ${actionsHtml}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', buildMobileCards);
+        })();
+
+        // ---------- MEDICAL RECORDS LOGIC ----------
+        (function() {
+            const recordsData = [
+                { type: 'lab', title: 'Complete Blood Count (CBC)', doctor: 'Dr. Sarah Johnson', date: '2026-06-18', desc: 'Routine blood work – results normal' },
+                { type: 'imaging', title: 'Chest X-Ray', doctor: 'Dr. Emily Davis', date: '2026-05-22', desc: 'Follow-up after pneumonia treatment' },
+                { type: 'visit', title: 'Annual Physical Examination', doctor: 'Dr. Michael Chen', date: '2026-03-10', desc: 'General health check-up' },
+                { type: 'prescription', title: 'Prescription: Atorvastatin 20mg', doctor: 'Dr. Sarah Johnson', date: '2025-12-01', desc: 'Cholesterol management' },
+                { type: 'lab', title: 'Lipid Panel', doctor: 'Dr. Robert Wilson', date: '2025-11-15', desc: 'Cholesterol screening' },
+                { type: 'imaging', title: 'MRI – Brain', doctor: 'Dr. Michael Chen', date: '2025-09-08', desc: 'Migraine investigation' },
+                { type: 'visit', title: 'Cardiology Consultation', doctor: 'Dr. Sarah Johnson', date: '2025-06-20', desc: 'Initial heart evaluation' },
+                { type: 'lab', title: 'Fasting Blood Sugar', doctor: 'Dr. Emily Davis', date: '2025-04-12', desc: 'Diabetes screening' },
+                { type: 'prescription', title: 'Prescription: Ibuprofen 400mg', doctor: 'Dr. Robert Wilson', date: '2025-02-28', desc: 'Joint pain management' },
+                { type: 'imaging', title: 'Ultrasound – Abdomen', doctor: 'Dr. Michael Chen', date: '2024-11-05', desc: 'Abdominal pain investigation' },
+                { type: 'visit', title: 'Neurology Follow-up', doctor: 'Dr. Michael Chen', date: '2024-08-14', desc: 'Stroke risk assessment' },
+                { type: 'lab', title: 'Thyroid Function Test', doctor: 'Dr. Emily Davis', date: '2024-06-02', desc: 'Hypothyroidism monitoring' },
+                { type: 'visit', title: 'Initial Registration & Baseline', doctor: 'Dr. Sarah Johnson', date: '2024-01-10', desc: 'Patient registration and baseline vitals' }
+            ];
+
+            const recordsContainer = document.getElementById('recordsList');
+            const startDateInput = document.getElementById('recordStartDate');
+            const endDateInput = document.getElementById('recordEndDate');
+            const formatSelect = document.getElementById('downloadFormat');
+            const applyFilterBtn = document.getElementById('applyFilterBtn');
+            const generateBtn = document.getElementById('generateReportBtn');
+
+            function getIcon(type) {
+                switch(type) {
+                    case 'lab': return 'fa-flask';
+                    case 'imaging': return 'fa-x-ray';
+                    case 'visit': return 'fa-stethoscope';
+                    case 'prescription': return 'fa-prescription-bottle-alt';
+                    default: return 'fa-file-medical';
+                }
+            }
+
+            function renderRecords(filteredData) {
+                recordsContainer.innerHTML = '';
+                filteredData.forEach(record => {
+                    const card = document.createElement('div');
+                    card.className = 'record-card';
+                    card.innerHTML = `
+                        <div class="record-icon"><i class="fa ${getIcon(record.type)}"></i></div>
+                        <div class="record-body">
+                            <h4>${record.title}</h4>
+                            <p>${record.desc}</p>
+                            <div class="record-meta">
+                                <span><i class="fa fa-user-md"></i> ${record.doctor}</span>
+                                <span><i class="fa fa-calendar-alt"></i> ${record.date}</span>
+                            </div>
+                        </div>
+                        <button class="btn-sm btn-download" data-record='${JSON.stringify(record)}'>
+                            <i class="fa fa-download"></i> Download
+                        </button>
+                    `;
+                    recordsContainer.appendChild(card);
+                });
+
+                document.querySelectorAll('.btn-download').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const rec = JSON.parse(this.dataset.record);
+                        const format = formatSelect.value;
+                        alert(`Downloading "${rec.title}" as ${format.toUpperCase()} (demo).`);
+                    });
+                });
+            }
+
+            function filterRecords() {
+                let filtered = [...recordsData];
+                const start = startDateInput.value;
+                const end = endDateInput.value;
+                if (start) filtered = filtered.filter(r => r.date >= start);
+                if (end) filtered = filtered.filter(r => r.date <= end);
+                renderRecords(filtered);
+            }
+
+            generateBtn.addEventListener('click', function() {
+                const format = formatSelect.value;
+                const firstDate = recordsData[recordsData.length-1].date;
+                const lastDate = recordsData[0].date;
+                alert(`Generating full medical report as ${format.toUpperCase()}...\n(All records from ${firstDate} to ${lastDate})`);
+            });
+
+            applyFilterBtn.addEventListener('click', filterRecords);
+            renderRecords(recordsData);
+        })();
+
+        // ---------- LAB RESULTS LOGIC ----------
+        (function() {
+            const labData = [
+                { name: 'Complete Blood Count (CBC)', date: '2026-06-18', doctor: 'Dr. Sarah Johnson', result: 'Within Normal Limits', range: 'Varies', status: 'Normal', category: 'Hematology' },
+                { name: 'Lipid Panel', date: '2025-11-15', doctor: 'Dr. Robert Wilson', result: 'Total Chol: 210 mg/dL', range: '<200 mg/dL', status: 'Abnormal', category: 'Chemistry' },
+                { name: 'Fasting Blood Sugar', date: '2025-04-12', doctor: 'Dr. Emily Davis', result: '98 mg/dL', range: '70-100 mg/dL', status: 'Normal', category: 'Chemistry' },
+                { name: 'Thyroid Function Test', date: '2024-06-02', doctor: 'Dr. Emily Davis', result: 'TSH: 4.5 mIU/L', range: '0.4-4.0 mIU/L', status: 'Abnormal', category: 'Endocrinology' },
+                { name: 'C-Reactive Protein (CRP)', date: '2024-01-10', doctor: 'Dr. Sarah Johnson', result: '1.2 mg/L', range: '<1.0 mg/L', status: 'Abnormal', category: 'Immunology' },
+                { name: 'Urinalysis', date: '2025-12-01', doctor: 'Dr. Michael Chen', result: 'No abnormalities', range: '-', status: 'Normal', category: 'Microbiology' },
+                { name: 'Liver Function Panel', date: '2026-03-22', doctor: 'Dr. Sarah Johnson', result: 'ALT: 55 U/L', range: '7-56 U/L', status: 'Normal', category: 'Chemistry' },
+                { name: 'Hemoglobin A1c', date: '2026-06-18', doctor: 'Dr. Sarah Johnson', result: '5.7%', range: '<5.7%', status: 'Normal', category: 'Hematology' },
+                { name: 'Vitamin D 25-Hydroxy', date: '2025-08-10', doctor: 'Dr. Robert Wilson', result: '18 ng/mL', range: '30-100 ng/mL', status: 'Critical', category: 'Endocrinology' },
+                { name: 'Blood Culture', date: '2025-05-05', doctor: 'Dr. Emily Davis', result: 'No growth', range: 'Sterile', status: 'Normal', category: 'Microbiology' },
+                { name: 'Electrolyte Panel', date: '2026-05-18', doctor: 'Dr. Michael Chen', result: 'Pending', range: '-', status: 'Pending', category: 'Chemistry' }
+            ];
+
+            const tableBody = document.querySelector('#labResultsTable tbody');
+            const cardsContainer = document.getElementById('labResultsCards');
+            const startDateInput = document.getElementById('labStartDate');
+            const endDateInput = document.getElementById('labEndDate');
+            const categorySelect = document.getElementById('labCategory');
+            const statusSelect = document.getElementById('labStatus');
+            const formatSelect = document.getElementById('labDownloadFormat');
+            const applyFilterBtn = document.getElementById('applyLabFilterBtn');
+            const generateBtn = document.getElementById('generateLabReportBtn');
+
+            function getStatusClass(status) {
+                switch(status) {
+                    case 'Normal': return 'status-confirmed';
+                    case 'Abnormal': return 'status-pending';
+                    case 'Critical': return 'status-cancelled';
+                    case 'Pending': return 'status-sent';
+                    default: return '';
+                }
+            }
+
+            function renderLabResults(data) {
+                tableBody.innerHTML = '';
+                data.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${item.name}</strong></td>
+                        <td>${item.date}</td>
+                        <td>${item.doctor}</td>
+                        <td>${item.result}</td>
+                        <td>${item.range}</td>
+                        <td><span class="apt-status ${getStatusClass(item.status)}">${item.status}</span></td>
+                        <td>
+                            <button class="btn-sm btn-download-lab" data-item='${JSON.stringify(item)}'>
+                                <i class="fa fa-download"></i> Download
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+
+                cardsContainer.innerHTML = '';
+                data.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'apt-card';
+                    card.innerHTML = `
+                        <div class="apt-card-top">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <span class="dept">${item.date} – ${item.doctor}</span>
+                            </div>
+                            <div class="apt-status-wrap"><span class="apt-status ${getStatusClass(item.status)}">${item.status}</span></div>
+                        </div>
+                        <div class="apt-card-date">
+                            <i class="fa fa-vial"></i> Result: ${item.result}<br>
+                            <i class="fa fa-ruler"></i> Normal Range: ${item.range}
+                        </div>
+                        <div class="apt-card-actions">
+                            <button class="btn-sm btn-download-lab" data-item='${JSON.stringify(item)}'>
+                                <i class="fa fa-download"></i> Download
+                            </button>
+                        </div>
+                    `;
+                    cardsContainer.appendChild(card);
+                });
+
+                document.querySelectorAll('.btn-download-lab').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const item = JSON.parse(this.dataset.item);
+                        const format = formatSelect.value;
+                        alert(`Downloading "${item.name}" result as ${format.toUpperCase()} (demo).`);
+                    });
+                });
+            }
+
+            function filterLabResults() {
+                let filtered = [...labData];
+                const start = startDateInput.value;
+                const end = endDateInput.value;
+                const category = categorySelect.value;
+                const status = statusSelect.value;
+                if (start) filtered = filtered.filter(r => r.date >= start);
+                if (end) filtered = filtered.filter(r => r.date <= end);
+                if (category !== 'all') filtered = filtered.filter(r => r.category === category);
+                if (status !== 'all') filtered = filtered.filter(r => r.status === status);
+                renderLabResults(filtered);
+            }
+
+            applyFilterBtn.addEventListener('click', filterLabResults);
+            generateBtn.addEventListener('click', function() {
+                const format = formatSelect.value;
+                alert(`Generating consolidated lab report as ${format.toUpperCase()}... (demo)`);
+            });
+
+            renderLabResults(labData);
+        })();
+
+        // ---------- PRESCRIPTIONS LOGIC ----------
+        (function() {
+            const prescriptionsData = [
+                { name: 'Atorvastatin', dosage: '20mg', frequency: 'Once daily at bedtime', start: '2025-12-01', end: '2026-06-01', doctor: 'Dr. Sarah Johnson', status: 'Active' },
+                { name: 'Ibuprofen', dosage: '400mg', frequency: 'Twice daily with food', start: '2025-02-28', end: '2025-08-28', doctor: 'Dr. Robert Wilson', status: 'Completed' },
+                { name: 'Metformin', dosage: '500mg', frequency: 'Twice daily with meals', start: '2026-01-15', end: '2026-07-15', doctor: 'Dr. Emily Davis', status: 'Active' },
+                { name: 'Lisinopril', dosage: '10mg', frequency: 'Once daily in the morning', start: '2024-03-10', end: '2025-03-10', doctor: 'Dr. Michael Chen', status: 'Discontinued' },
+                { name: 'Amoxicillin', dosage: '500mg', frequency: 'Three times daily for 7 days', start: '2026-06-01', end: '2026-06-08', doctor: 'Dr. Sarah Johnson', status: 'Completed' }
+            ];
+
+            const tableBody = document.querySelector('#prescriptionsTable tbody');
+            const cardsContainer = document.getElementById('prescriptionsCards');
+            const statusSelect = document.getElementById('prescStatus');
+            const startDateInput = document.getElementById('prescStartDate');
+            const endDateInput = document.getElementById('prescEndDate');
+            const applyFilterBtn = document.getElementById('applyPrescFilterBtn');
+            const requestNewBtn = document.getElementById('requestNewPrescriptionBtn');
+
+            function getStatusClass(status) {
+                switch(status) {
+                    case 'Active': return 'status-confirmed';
+                    case 'Completed': return 'status-completed';
+                    case 'Discontinued': return 'status-cancelled';
+                    default: return '';
+                }
+            }
+
+            function renderPrescriptions(data) {
+                tableBody.innerHTML = '';
+                data.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${item.name}</strong></td>
+                        <td>${item.dosage}</td>
+                        <td>${item.frequency}</td>
+                        <td>${item.start}</td>
+                        <td>${item.end}</td>
+                        <td>${item.doctor}</td>
+                        <td><span class="apt-status ${getStatusClass(item.status)}">${item.status}</span></td>
+                        <td>
+                            ${item.status === 'Active' ? `<button class="btn-sm btn-refill" data-item='${JSON.stringify(item)}'>
+                                <i class="fa fa-redo"></i> Request Refill
+                            </button>` : '<span style="color: #888; font-size: 0.85rem;">No action</span>'}
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+
+                cardsContainer.innerHTML = '';
+                data.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'apt-card';
+                    card.innerHTML = `
+                        <div class="apt-card-top">
+                            <div>
+                                <strong>${item.name} (${item.dosage})</strong>
+                                <span class="dept">${item.doctor}</span>
+                            </div>
+                            <div class="apt-status-wrap"><span class="apt-status ${getStatusClass(item.status)}">${item.status}</span></div>
+                        </div>
+                        <div class="apt-card-date">
+                            <i class="fa fa-clock"></i> ${item.frequency}<br>
+                            <i class="fa fa-calendar-alt"></i> ${item.start} – ${item.end}
+                        </div>
+                        <div class="apt-card-actions">
+                            ${item.status === 'Active' ? `<button class="btn-sm btn-refill" data-item='${JSON.stringify(item)}'>
+                                <i class="fa fa-redo"></i> Request Refill
+                            </button>` : '<span style="color: #888; font-size: 0.85rem;">No action</span>'}
+                        </div>
+                    `;
+                    cardsContainer.appendChild(card);
+                });
+
+                document.querySelectorAll('.btn-refill').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const item = JSON.parse(this.dataset.item);
+                        alert(`Refill request for "${item.name}" submitted (demo).`);
+                    });
+                });
+            }
+
+            function filterPrescriptions() {
+                let filtered = [...prescriptionsData];
+                const status = statusSelect.value;
+                const start = startDateInput.value;
+                const end = endDateInput.value;
+                if (status !== 'all') filtered = filtered.filter(r => r.status === status);
+                if (start) filtered = filtered.filter(r => r.start >= start);
+                if (end) filtered = filtered.filter(r => r.end <= end);
+                renderPrescriptions(filtered);
+            }
+
+            applyFilterBtn.addEventListener('click', filterPrescriptions);
+            requestNewBtn.addEventListener('click', function() {
+                alert('Redirecting to request a new prescription (demo).');
+            });
+
+            renderPrescriptions(prescriptionsData);
+        })();
+
+        // ---------- BILLING & PAYMENTS LOGIC ----------
+        (function() {
+            const invoicesData = [
+                { id: 'INV-4829', date: '2026-06-15', desc: 'Cardiology Consultation', amount: '$350.00', status: 'Paid' },
+                { id: 'INV-4890', date: '2026-05-20', desc: 'Chest X-Ray & Lab Panel', amount: '$200.00', status: 'Paid' },
+                { id: 'INV-5012', date: '2026-06-18', desc: 'Complete Blood Count (CBC)', amount: '$150.00', status: 'Pending' },
+                { id: 'INV-5101', date: '2026-07-01', desc: 'MRI Brain Scan', amount: '$600.00', status: 'Pending' },
+                { id: 'INV-5203', date: '2025-11-15', desc: 'Lipid Panel', amount: '$100.00', status: 'Paid' },
+                { id: 'INV-5310', date: '2025-04-12', desc: 'Fasting Blood Sugar Test', amount: '$50.00', status: 'Paid' }
+            ];
+            const claimsData = [
+                { id: 'CLM-1001', date: '2026-06-15', provider: 'HealthFirst Insurance', amount: '$350.00', status: 'Approved' },
+                { id: 'CLM-1002', date: '2026-05-20', provider: 'MediCare Plus', amount: '$200.00', status: 'Approved' },
+                { id: 'CLM-1003', date: '2026-06-18', provider: 'Alpha Health Plan', amount: '$150.00', status: 'Pending' },
+                { id: 'CLM-1004', date: '2025-11-15', provider: 'MediCare Plus', amount: '$100.00', status: 'Approved' }
+            ];
+
+            const invoicesTableBody = document.querySelector('#invoicesTable tbody');
+            const invoicesCardsContainer = document.getElementById('invoicesCards');
+            const claimsTableBody = document.querySelector('#claimsTable tbody');
+            const claimsCardsContainer = document.getElementById('claimsCards');
+            const billingTabs = document.querySelectorAll('.bill-tab');
+            const invoicesSection = document.getElementById('invoicesSection');
+            const claimsSection = document.getElementById('claimsSection');
+            const payNowBtn = document.getElementById('payNowBtn');
+
+            function getInvoiceStatusClass(status) {
+                if (status === 'Paid') return 'status-completed';
+                return 'status-pending';
+            }
+            function getClaimStatusClass(status) {
+                if (status === 'Approved') return 'status-confirmed';
+                return 'status-pending';
+            }
+
+            function renderInvoices() {
+                invoicesTableBody.innerHTML = '';
+                invoicesCardsContainer.innerHTML = '';
+                invoicesData.forEach(inv => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${inv.id}</strong></td>
+                        <td>${inv.date}</td>
+                        <td>${inv.desc}</td>
+                        <td>${inv.amount}</td>
+                        <td><span class="apt-status ${getInvoiceStatusClass(inv.status)}">${inv.status}</span></td>
+                        <td>
+                            ${inv.status === 'Pending' ? `<button class="btn-sm btn-pay-now" data-invoice='${JSON.stringify(inv)}'>
+                                <i class="fa fa-credit-card"></i> Pay Now
+                            </button>` : '<span style="color: #888; font-size: 0.85rem;">Receipt</span>'}
+                        </td>
+                    `;
+                    invoicesTableBody.appendChild(tr);
+
+                    const card = document.createElement('div');
+                    card.className = 'apt-card';
+                    card.innerHTML = `
+                        <div class="apt-card-top">
+                            <div>
+                                <strong>${inv.id}</strong>
+                                <span class="dept">${inv.date} – ${inv.desc}</span>
+                            </div>
+                            <div class="apt-status-wrap"><span class="apt-status ${getInvoiceStatusClass(inv.status)}">${inv.status}</span></div>
+                        </div>
+                        <div class="apt-card-date">
+                            <i class="fa fa-dollar-sign"></i> Amount: ${inv.amount}
+                        </div>
+                        <div class="apt-card-actions">
+                            ${inv.status === 'Pending' ? `<button class="btn-sm btn-pay-now" data-invoice='${JSON.stringify(inv)}'>
+                                <i class="fa fa-credit-card"></i> Pay Now
+                            </button>` : '<span style="color: #888; font-size: 0.85rem;">Receipt</span>'}
+                        </div>
+                    `;
+                    invoicesCardsContainer.appendChild(card);
+                });
+
+                document.querySelectorAll('.btn-pay-now').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const inv = JSON.parse(this.dataset.invoice);
+                        alert(`Proceeding to payment for ${inv.id}: ${inv.amount} (demo).`);
+                    });
+                });
+            }
+
+            function renderClaims() {
+                claimsTableBody.innerHTML = '';
+                claimsCardsContainer.innerHTML = '';
+                claimsData.forEach(claim => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${claim.id}</strong></td>
+                        <td>${claim.date}</td>
+                        <td>${claim.provider}</td>
+                        <td>${claim.amount}</td>
+                        <td><span class="apt-status ${getClaimStatusClass(claim.status)}">${claim.status}</span></td>
+                        <td>
+                            <button class="btn-sm btn-view-claim" data-claim='${JSON.stringify(claim)}'>
+                                <i class="fa fa-eye"></i> View
+                            </button>
+                        </td>
+                    `;
+                    claimsTableBody.appendChild(tr);
+
+                    const card = document.createElement('div');
+                    card.className = 'apt-card';
+                    card.innerHTML = `
+                        <div class="apt-card-top">
+                            <div>
+                                <strong>${claim.id}</strong>
+                                <span class="dept">${claim.date} – ${claim.provider}</span>
+                            </div>
+                            <div class="apt-status-wrap"><span class="apt-status ${getClaimStatusClass(claim.status)}">${claim.status}</span></div>
+                        </div>
+                        <div class="apt-card-date">
+                            <i class="fa fa-dollar-sign"></i> Amount: ${claim.amount}
+                        </div>
+                        <div class="apt-card-actions">
+                            <button class="btn-sm btn-view-claim" data-claim='${JSON.stringify(claim)}'>
+                                <i class="fa fa-eye"></i> View
+                            </button>
+                        </div>
+                    `;
+                    claimsCardsContainer.appendChild(card);
+                });
+
+                document.querySelectorAll('.btn-view-claim').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const claim = JSON.parse(this.dataset.claim);
+                        alert(`Viewing claim ${claim.id} (demo).`);
+                    });
+                });
+            }
+
+            billingTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    billingTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const target = this.dataset.tab;
+                    invoicesSection.style.display = target === 'invoices' ? 'block' : 'none';
+                    claimsSection.style.display = target === 'claims' ? 'block' : 'none';
+                });
+            });
+
+            payNowBtn.addEventListener('click', function() {
+                const pending = invoicesData.filter(inv => inv.status === 'Pending');
+                if (pending.length > 0) {
+                    alert(`Proceeding to pay all outstanding invoices (${pending.length} items, $750.00 total) – demo.`);
+                } else {
+                    alert('No outstanding invoices.');
+                }
+            });
+
+            renderInvoices();
+            renderClaims();
+        })();
+
+        // ---------- PROFILE PAGE LOGIC ----------
+        (function() {
+            const storedUser = JSON.parse(localStorage.getItem('alphaClinicUser')) || {};
+            const extendedProfile = {
+                dob: '1990-05-15',
+                gender: 'male',
+                bloodGroup: 'O+',
+                address: 'No 10, Lagos, Nigeria',
+                emergencyName: 'Jane Doe',
+                emergencyPhone: '09051106189',
+                emergencyRelationship: 'Spouse'
+            };
+
+            document.getElementById('profileFullName').value = storedUser.name || 'John Doe';
+            document.getElementById('profileEmail').value = storedUser.email || 'johndoe@example.com';
+            document.getElementById('profilePhone').value = storedUser.phone || '+234 905 110 6189';
+            document.getElementById('profileDob').value = extendedProfile.dob;
+            document.getElementById('profileGender').value = extendedProfile.gender;
+            document.getElementById('profileBloodGroup').value = extendedProfile.bloodGroup;
+            document.getElementById('profileAddress').value = extendedProfile.address;
+            document.getElementById('emergencyName').value = extendedProfile.emergencyName;
+            document.getElementById('emergencyPhone').value = extendedProfile.emergencyPhone;
+            document.getElementById('emergencyRelationship').value = extendedProfile.emergencyRelationship;
+
+            document.getElementById('profileNameDisplay').textContent = storedUser.name || 'John Doe';
+
+            document.getElementById('saveProfileBtn').addEventListener('click', function() {
+                const updatedUser = {
+                    name: document.getElementById('profileFullName').value,
+                    email: document.getElementById('profileEmail').value,
+                    phone: document.getElementById('profilePhone').value
+                };
+                localStorage.setItem('alphaClinicUser', JSON.stringify(updatedUser));
+                alert('Profile updated successfully! (demo)');
+                const welcomeStrong = document.querySelector('.welcome-msg strong');
+                if (welcomeStrong) welcomeStrong.textContent = updatedUser.name;
+                document.getElementById('profileNameDisplay').textContent = updatedUser.name;
+            });
+
+            document.querySelector('.avatar-edit-btn').addEventListener('click', function() {
+                alert('Avatar upload is not yet implemented (demo).');
+            });
+        })();
+    </script>
+</body>
+</html>
